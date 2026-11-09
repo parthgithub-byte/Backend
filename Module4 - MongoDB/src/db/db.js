@@ -1,7 +1,7 @@
 const mongoose = require('mongoose');
 
 async function connectDB(){
-    await mongoose.connect("mongodb+srv://Parth:<db_password>@cluster0.ztp5y1a.mongodb.net/my_db");
+    await mongoose.connect(process.env.MONGO_URI);
     console.log("Connected to DB");
 }
 
