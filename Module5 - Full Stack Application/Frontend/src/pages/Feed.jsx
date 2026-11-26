@@ -22,7 +22,7 @@ const Feed = () => {
             posts.length>0? (
                 posts.map((post)=>(
                     <div key={post._id} className='post-card'>
-                        <img src={post.image} alt="post.caption" />
+                        <img src={post.image} alt={post.caption} />
                         <p>{post.caption}</p>
                     </div>
                 ))

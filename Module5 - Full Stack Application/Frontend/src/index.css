@@ -1,7 +1,7 @@
 * {
   margin: 0;
   padding: 0;
-  box-sizing: 0;
+  box-sizing: border-box;
 }
 
 html, body, #root {
@@ -43,10 +43,9 @@ html, body, #root {
 .feed-section {
   display: flex;
   align-items: center;
-  justify-content: center;
   flex-direction: column;
   gap: 20px;
-  height: 100%;
+  min-height: 100%;
   width: 100%;
   background-color: rgb(199, 217, 241);
   padding: 20px;
@@ -57,8 +56,8 @@ html, body, #root {
   padding: 20px;
   border-radius: 8px;
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-  width: 400px;
-  margin-bottom: 20px;
+  width: 100%;
+  max-width: 400px;
 }
 
 .post-card h3 {
@@ -67,10 +66,24 @@ html, body, #root {
 
 .post-card p {
   text-align: center;
+  margin-top: 10px;
+  overflow-wrap: anywhere;
 }
 
 .post-card img {
-  max-width: 100%;
+  display: block;
+  width: 100%;
+  height: auto;
   border-radius: 8px;
-  margin-top: 10px;
+}
+
+@media (max-width: 480px) {
+  .feed-section {
+    gap: 12px;
+    padding: 12px;
+  }
+
+  .post-card {
+    padding: 12px;
+  }
 }
