@@ -81,4 +81,12 @@ async function loginUser(req, res){
     })
 }
 
-module.exports = {registerUser, loginUser};
+// in productio-level, we use token blacklisting to avoid reusing the expired tokens
+async function logoutUser(req, res){
+    res.clearCookie('token')
+    res.status(200).json({
+        message: "User logged out successfully"
+    })
+}
+
+module.exports = {registerUser, loginUser, logoutUser};
